@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ፔካ ምግብ ቤት | Mana Nyaataa Pekaa</title>
+<style>
+  :root {
+    --: #f7f3eb;
+    --surface: #ffffff;
+    --primary: #2b1810;
+    --accent: #c26d1f;
+    --accent-soft: #fdf3e7;
+    --text: #1c1917;
+    --muted: #6b625b;
+    --border: #ebe3d5;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    padding: 14px 14px 136px;
+  }
+
+  .app-shell {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* Top Bar */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .status-pill {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #f2d5b3;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .lang-bar {
+    display: flex;
+    gap: 6px;
+  }
+
+  .lang-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .lang-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Hero Header */
+  .hero {
+    background: linear-gradient(145deg, #2b1810 0%, #4a2819 65%, #6e3b20 100%);
+    color: #fff;
+    border-radius: 24px;
+    padding: 22px 18px;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(43, 24, 16, 0.16);
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-ring {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    background: var(--accent-soft);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    border: 3px solid #f59e0b;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .logo-ring img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: relative;
+    z-index: 2;
+  }
+
+  .logo-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+  }
+
+  .hero h1 {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .hero p {
+    font-size: 12.5px;
+    color: #fde68a;
+    font-weight: 600;
+  }
+
+  /* Search */
+  .search-box {
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 13px 16px 13px 42px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+  }
+
+  .search-box input:focus {
+    border-color: var(--accent);
+  }
+
+  .search-box span {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+  }
+
+  /* Category Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .tab.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Menu Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 12px 13px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 3px 10px rgba(43, 24, 16, 0.04);
+  }
+
+  .card.selected {
+    border-color: var(--accent);
+    background: #fffcf8;
+  }
+
+  .card-icon {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    border: 1px solid #f5dfc4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+  }
+
+  .card-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .card-info h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 2px;
+  }
+
+  .card-info small {
+    font-size: 11.5px;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 5px;
+    line-height: 1.3;
+  }
+
+  .price {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--accent);
+    display: inline-block;
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 8px;
+  }
+
+  /* Qty Controls */
+  .qty-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px;
+  }
+
+  .qty-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  .qty-btn.minus {
+    background: #e5ddd0;
+    color: var(--primary);
+  }
+
+  .qty-val {
+    min-width: 22px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .empty-state {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  /* Info & Footer */
+  .info-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 15px;
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  .info-box p {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  .shop-phone {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .publisher-footer {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 10.5px;
+    color: #8c8278;
+  }
+
+  .publisher-footer a {
+    color: #8c8278;
+    text-decoration: none;
+  }
+
+  /* Bottom Bill Bar */
+  .bill-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #2b1810;
+    color: #fff;
+    padding: 12px 16px;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.18);
+    z-index: 30;
+  }
+
+  .bill-inner {
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .bill-summary strong {
+    display: block;
+    font-size: 16px;
+    color: #fde68a;
+  }
+
+  .bill-summary small {
+    font-size: 11.5px;
+    color: #e7ddd3;
+  }
+
+  .bill-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-view {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-call {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Bill Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 50;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-sheet {
+    background: var(--surface);
+    width: 100%;
+    max-width: 520px;
+    border-radius: 24px 24px 0 0;
+    padding: 20px 18px 28px;
+    max-height: 82vh;
+    overflow-y: auto;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .modal-header h2 {
+    font-size: 18px;
+    color: var(--primary);
+  }
+
+  .close-btn {
+    background: var(--bg);
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .bill-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 14px;
+  }
+
+  .bill-total-box {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 14px 0 16px;
+  }
+
+  .modal-btns {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn-clear {
+    flex: 1;
+    background: #fee2e2;
+    color: #991b1b;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-done {
+    flex: 2;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="top-bar">
+    <span class="status-pill" data-am="🧾 የሒሳብ ማስያ ሜኑ" data-om="🧾 MEENUU HISAABAA">🧾 የሒሳብ ማስያ ሜኑ</span>
+    <div class="lang-bar">
+      <button type="button" class="lang-btn active" id="btnAm" onclick="setLang('am', this)">አማርኛ</button>
+      <button type="button" class="lang-btn" id="btnOm" onclick="setLang('om', this)">Afaan Oromo</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="logo-ring">
+      <span class="logo-fallback">🍽️</span>
+      <img src="logo.jpg" alt="ፔካ ምግብ ቤት ሎጎ" onerror="this.style.display='none'">
+    </div>
+    <h1 data-am="ፔካ ምግብ ቤት" data-om="Mana Nyaataa Pekaa">ፔካ ምግብ ቤት</h1>
+    <p data-am="የበሉትን እና የጠጡትን በ + ይምረጡ — ሒሳቡ በራሱ ይደመራል" data-om="Waan nyaattanii fi dhugdan + cuqaasaa — hisaabi ofiin ida'ama">የበሉትን እና የጠጡትን በ + ይምረጡ — ሒሳቡ በራሱ ይደመራል</p>
+  </div>
+
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="text" id="searchInput" oninput="filterMenu()" placeholder="ይፈልጉ (ፉል፣ በያይነቱ፣ ዶሮ፣ ክትፎ፣ ፒዛ፣ ቡና...)">
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab active" onclick="filterCat('all', this)" data-am="ሁሉም" data-om="Hunda">ሁሉም</button>
+    <button type="button" class="tab" onclick="filterCat('breakfast', this)" data-am="🍳 ቁርስ" data-om="🍳 Ciree">🍳 ቁርስ</button>
+    <button type="button" class="tab" onclick="filterCat('lunch_dinner', this)" data-am="🍽️ ምሳና ራት" data-om="🍽️ Laaqanaa fi Irbaata">🍽️ ምሳና ራት</button>
+    <button type="button" class="tab" onclick="filterCat('fasting', this)" data-am="🥗 የጾም" data-om="🥗 Soomaa">🥗 የጾም</button>
+    <button type="button" class="tab" onclick="filterCat('nonfasting', this)" data-am="🍖 የፍስግ" data-om="🍖 Foonii">🍖 የፍስግ</button>
+    <button type="button" class="tab" onclick="filterCat('pasta', this)" data-am="🍝 ፓስታና ሩዝ" data-om="🍝 Paastaa fi Ruuzii">🍝 ፓስታና ሩዝ</button>
+    <button type="button" class="tab" onclick="filterCat('fastfood', this)" data-am="🍔 ፈጣን ምግብ" data-om="🍔 Nyaata Saffisaa">🍔 ፈጣን ምግብ</button>
+    <button type="button" class="tab" onclick="filterCat('drinks', this)" data-am="☕ መጠጦች" data-om="☕ Dhugaatii">☕ መጠጦች</button>
+  </div>
+
+  <div id="emptyState" class="empty-state" data-am="ምንም የሚመሳሰል ምግብ ወይም መጠጥ አልተገኘም።" data-om="Nyaanni ykn dhugaatiin walfakkaatu hin argamne.">
+    ምንም የሚመሳሰል ምግብ ወይም መጠጥ አልተገኘም።
+  </div>
+
+  <div id="menuList">
+    <!-- ቁርስ -->
+    <div class="card" data-id="ful_sp" data-cat="breakfast" data-price="180">
+      <div class="card-icon">🥘</div>
+      <div class="card-info">
+        <h3 data-am="ስፔሻል ፉል" data-om="Fuulii Ispeeshalii">ስፔሻል ፉል</h3>
+        <small data-am="በእንቁላል፣ በአይብ፣ በቲማቲምና በቅቤ" data-om="Killee, baaduu fi dhadhaa waliin">በእንቁላል፣ በአይብ፣ በቲማቲምና በቅቤ</small>
+        <span class="price">180 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('ful_sp', -1)">-</button>
+        <span class="qty-val" id="qty-ful_sp">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('ful_sp', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="ful_norm" data-cat="breakfast" data-price="120">
+      <div class="card-icon">🥣</div>
+      <div class="card-info">
+        <h3 data-am="ኖርማል ፉል" data-om="Fuulii Noormaalii">ኖርማል ፉል</h3>
+        <small data-am="በዘይት፣ በሽንኩርት፣ በቃሪያና በዳቦ" data-om="Zayita, qullubbii fi daabboo waliin">በዘይት፣ በሽንኩርት፣ በቃሪያና በዳቦ</small>
+        <span class="price">120 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('ful_norm', -1)">-</button>
+        <span class="qty-val" id="qty-ful_norm">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('ful_norm', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="chechebsa" data-cat="breakfast" data-price="200">
+      <div class="card-icon">🍲</div>
+      <div class="card-info">
+        <h3 data-am="ስፔሻል ጨጨብሳ" data-om="Caccabsaa Ispeeshalii">ስፔሻል ጨጨብሳ</h3>
+        <small data-am="በቅቤ፣ በማር እና በእንቁላል" data-om="Dhadhaa, dammaa fi killee waliin">በቅቤ፣ በማር እና በእንቁላል</small>
+        <span class="price">200 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('chechebsa', -1)">-</button>
+        <span class="qty-val" id="qty-chechebsa">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('chechebsa', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="egg_firfir" data-cat="breakfast" data-price="160">
+      <div class="card-icon">🍳</div>
+      <div class="card-info">
+        <h3 data-am="እንቁላል ፍርፍር / ስልስ" data-om="Firfira Killee">እንቁላል ፍርፍር / ስልስ</h3>
+        <small data-am="በቲማቲም ስልስ ወይም በቅቤ" data-om="Timaatimaa ykn dhadhaan">በቲማቲም ስልስ ወይም በቅቤ</small>
+        <span class="price">160 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('egg_firfir', -1)">-</button>
+        <span class="qty-val" id="qty-egg_firfir">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('egg_firfir', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="quanta_firfir" data-cat="breakfast" data-price="260">
+      <div class="card-icon">🍽️</div>
+      <div class="card-info">
+        <h3 data-am="ቋንጣ ፍርፍር" data-om="Firfira Qwaantaa">ቋንጣ ፍርፍር</h3>
+        <small data-am="በቅቤ እና በበርበሬ የተሰራ" data-om="Dhadhaa fi barbareen">በቅቤ እና በበርበሬ የተሰራ</small>
+        <span class="price">260 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('quanta_firfir', -1)">-</button>
+        <span class="qty-val" id="qty-quanta_firfir">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('quanta_firfir', 1)">+</button>
+      </div>
+    </div>
+
+    <!-- ምሳና ራት / የጾም -->
+    <div class="card" data-id="beyaynet" data-cat="lunch_dinner fasting" data-price="210">
+      <div class="card-icon">🥗</div>
+      <div class="card-info">
+        <h3 data-am="ስፔሻል በያይነቱ" data-om="Bayaayinatuu Ispeeshalii">ስፔሻል በያይነቱ</h3>
+        <small data-am="ሽሮ፣ ምስር፣ ክክ፣ አትክልትና ሰላጣ" data-om="Shiroo, misira, kikii fi salaaxaa">ሽሮ፣ ምስር፣ ክክ፣ አትክልትና ሰላጣ</small>
+        <span class="price">210 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('beyaynet', -1)">-</button>
+        <span class="qty-val" id="qty-beyaynet">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('beyaynet', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="tegabino" data-cat="lunch_dinner fasting" data-price="170">
+      <div class="card-icon">🍲</div>
+      <div class="card-info">
+        <h3 data-am="ተጋቢኖ ሽሮ" data-om="Shiroo Tagaabinoo">ተጋቢኖ ሽሮ</h3>
+        <small data-am="በሸክላ ድስት የሚቀርብ" data-om="Okotee supheetiin">በሸክላ ድስት የሚቀርብ</small>
+        <span class="price">170 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('tegabino', -1)">-</button>
+        <span class="qty-val" id="qty-tegabino">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('tegabino', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="mushroom_tibs" data-cat="lunch_dinner fasting" data-price="250">
+      <div class="card-icon">🍄</div>
+      <div class="card-info">
+        <h3 data-am="የእንጉዳይ ጥብስ" data-om="Tibsa Engudaayii">የእንጉዳይ ጥብስ</h3>
+        <small data-am="በሮዝመሪ እና በቃሪያ የተጠበሰ" data-om="Qaariyaan kan waadame">በሮዝመሪ እና በቃሪያ የተጠበሰ</small>
+        <span class="price">250 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('mushroom_tibs', -1)">-</button>
+        <span class="qty-val" id="qty-mushroom_tibs">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('mushroom_tibs', 1)">+</button>
+      </div>
+    </div>
+
+    <!-- ምሳና ራት / የፍስግ -->
+    <div class="card" data-id="doro_wot" data-cat="lunch_dinner nonfasting" data-price="480">
+      <div class="card-icon">🍗</div>
+      <div class="card-info">
+        <h3 data-am="ዶሮ ወጥ (በእንቁላል)" data-om="Ittoo Lukkuu">ዶሮ ወጥ (በእንቁላል)</h3>
+        <small data-am="በቅቤ እና በባህላዊ ቅመም" data-om="Dhadhaa fi mi'eessituun">በቅቤ እና በባህላዊ ቅመም</small>
+        <span class="price">480 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('doro_wot', -1)">-</button>
+        <span class="qty-val" id="qty-doro_wot">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('doro_wot', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="tibs_sp" data-cat="lunch_dinner nonfasting" data-price="420">
+      <div class="card-icon">🍖</div>
+      <div class="card-info">
+        <h3 data-am="ስፔሻል ጥብስ" data-om="Tibsa Ispeeshalii">ስፔሻል ጥብስ</h3>
+        <small data-am="በቅቤ፣ በሮዝመሪና በቃሪያ" data-om="Dhadhaa fi qaariyaan">በቅቤ፣ በሮዝመሪና በቃሪያ</small>
+        <span class="price">420 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('tibs_sp', -1)">-</button>
+        <span class="qty-val" id="qty-tibs_sp">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('tibs_sp', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="kitfo" data-cat="lunch_dinner nonfasting" data-price="460">
+      <div class="card-icon">🥩</div>
+      <div class="card-info">
+        <h3 data-am="ክትፎ (ስፔሻል)" data-om="Kitfoo Ispeeshalii">ክትፎ (ስፔሻል)</h3>
+        <small data-am="በአይብ፣ በጎመንና በሚጥሚጣ" data-om="Baaduu fi miximixaa waliin">በአይብ፣ በጎመንና በሚጥሚጣ</small>
+        <span class="price">460 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('kitfo', -1)">-</button>
+        <span class="qty-val" id="qty-kitfo">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('kitfo', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="dulet" data-cat="lunch_dinner nonfasting" data-price="320">
+      <div class="card-icon">🥘</div>
+      <div class="card-info">
+        <h3 data-am="ስፔሻል ዱለት" data-om="Duletii Ispeeshalii">ስፔሻል ዱለት</h3>
+        <small data-am="በቅቤ እና በሚጥሚጣ" data-om="Dhadhaa fi miximixaan">በቅቤ እና በሚጥሚጣ</small>
+        <span class="price">320 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('dulet', -1)">-</button>
+        <span class="qty-val" id="qty-dulet">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('dulet', 1)">+</button>
+      </div>
+    </div>
+
+    <!-- ፓስታና ሩዝ & ፈጣን ምግብ -->
+    <div class="card" data-id="pasta_meat" data-cat="lunch_dinner pasta" data-price="240">
+      <div class="card-icon">🍝</div>
+      <div class="card-info">
+        <h3 data-am="ፓስታ በስጋ ስልስ" data-om="Paastaa Foonii">ፓስታ በስጋ ስልስ</h3>
+        <small data-am="በተፈጨ ስጋ እና በቲማቲም" data-om="Foon daakamaa waliin">በተፈጨ ስጋ እና በቲማቲም</small>
+        <span class="price">240 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('pasta_meat', -1)">-</button>
+        <span class="qty-val" id="qty-pasta_meat">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('pasta_meat', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="burger_sp" data-cat="lunch_dinner fastfood" data-price="350">
+      <div class="card-icon">🍔</div>
+      <div class="card-info">
+        <h3 data-am="ፔካ ስፔሻል በርገር" data-om="Bargar Pekaa">ፔካ ስፔሻል በርገር</h3>
+        <small data-am="ድርብ ስጋ፣ ቺዝ እና ቺፕስ" data-om="Foon dachaa fi chiipsii">ድርብ ስጋ፣ ቺዝ እና ቺፕስ</small>
+        <span class="price">350 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('burger_sp', -1)">-</button>
+        <span class="qty-val" id="qty-burger_sp">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('burger_sp', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="pizza_sp" data-cat="lunch_dinner fastfood" data-price="520">
+      <div class="card-icon">🍕</div>
+      <div class="card-info">
+        <h3 data-am="ስፔሻል ፒዛ" data-om="Piizaa Ispeeshalii">ስፔሻል ፒዛ</h3>
+        <small data-am="በስጋ፣ በቺዝ እና በአትክልት" data-om="Foon, chiizii fi kuduraa">በስጋ፣ በቺዝ እና በአትክልት</small>
+        <span class="price">520 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('pizza_sp', -1)">-</button>
+        <span class="qty-val" id="qty-pizza_sp">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('pizza_sp', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="chips" data-cat="lunch_dinner fastfood fasting" data-price="150">
+      <div class="card-icon">🍟</div>
+      <div class="card-info">
+        <h3 data-am="ፈረንች ፍራይስ (ቺፕስ)" data-om="Chiipsii">ፈረንች ፍራይስ (ቺፕስ)</h3>
+        <small data-am="ትኩስ የተጠበሰ ድንች" data-om="Dinnicha waadamaa">ትኩስ የተጠበሰ ድንች</small>
+        <span class="price">150 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('chips', -1)">-</button>
+        <span class="qty-val" id="qty-chips">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('chips', 1)">+</button>
+      </div>
+    </div>
+
+    <!-- መጠጦች -->
+    <div class="card" data-id="juice" data-cat="drinks" data-price="140">
+      <div class="card-icon">🥤</div>
+      <div class="card-info">
+        <h3 data-am="ስፔሻል ፍሩት ጁስ" data-om="Cuunfaa Muduraa">ስፔሻል ፍሩት ጁስ</h3>
+        <small data-am="አቮካዶ / ማንጎ / ፓፓያ" data-om="Avokaadoo / Maangoo / Paapaayaa">አቮካዶ / ማንጎ / ፓፓያ</small>
+        <span class="price">140 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('juice', -1)">-</button>
+        <span class="qty-val" id="qty-juice">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('juice', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="coffee" data-cat="drinks" data-price="50">
+      <div class="card-icon">☕</div>
+      <div class="card-info">
+        <h3 data-am="የሀበሻ ቡና / ማኪያቶ" data-om="Buna / Maakiyaatoo">የሀበሻ ቡና / ማኪያቶ</h3>
+        <small data-am="ትኩስ የተቆላ ቡና" data-om="Buna ho'aa">ትኩስ የተቆላ ቡና</small>
+        <span class="price">50 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('coffee', -1)">-</button>
+        <span class="qty-val" id="qty-coffee">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('coffee', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="soft_drink" data-cat="drinks" data-price="45">
+      <div class="card-icon">🍾</div>
+      <div class="card-info">
+        <h3 data-am="ለስላሳ መጠጥ" data-om="Dhugaatii Lallaafaa">ለስላሳ መጠጥ</h3>
+        <small data-am="ኮካ / ስፕራይት / ፋንታ" data-om="Kookaa / Ispraayitii / Faantaa">ኮካ / ስፕራይት / ፋንታ</small>
+        <span class="price">45 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('soft_drink', -1)">-</button>
+        <span class="qty-val" id="qty-soft_drink">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('soft_drink', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="water" data-cat="drinks" data-price="35">
+      <div class="card-icon">💧</div>
+      <div class="card-info">
+        <h3 data-am="የታሸገ ውሃ" data-om="Bishaan Saamsame">የታሸገ ውሃ</h3>
+        <small data-am="ንጹሕ የመጠጥ ውሃ" data-om="Bishaan qulqulluu">ንጹሕ የመጠጥ ውሃ</small>
+        <span class="price">35 ብር</span>
+      </div>
+      <div class="qty-box">
+        <button type="button" class="qty-btn minus" onclick="changeQty('water', -1)">-</button>
+        <span class="qty-val" id="qty-water">0</span>
+        <button type="button" class="qty-btn" onclick="changeQty('water', 1)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <p data-am="ስለ ፔካ ምግብ ቤት ምግቦች ወይም ትዕዛዝ ይደውሉ" data-om="Waa'ee nyaata Mana Nyaataa Pekaa bilbilaa">ስለ ፔካ ምግብ ቤት ምግቦች ወይም ትዕዛዝ ይደውሉ</p>
+    <div class="shop-phone">☎️ 0913---9</div>
+  </div>
+
+  <div class="publisher-footer">
+Developed by Besufekad ☎️ <a href="tel:+251913433294">+251913433294</a>
+  </div>
+</div>
+
+<!-- Fixed Bottom Bill Bar -->
+<div class="bill-bar">
+  <div class="bill-inner">
+    <div class="bill-summary">
+      <strong id="totalDisplay">ጠቅላላ: 0 ብር</strong>
+      <small id="countDisplay">0 ነገሮች ተመርጠዋል</small>
+    </div>
+    <div class="bill-actions">
+      <button type="button" class="btn-view" onclick="openBillModal()" id="viewBillBtn">ሒሳብ እይ</button>
+      <a href="tel:0913---9" class="btn-call">📞</a>
+    </div>
+  </div>
+</div>
+
+<!-- Bill Modal -->
+<div class="modal-backdrop" id="billModal" onclick="closeBillModal(event)">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h2 id="modalTitle">የሒሳብ ዝርዝር</h2>
+      <button type="button" class="close-btn" onclick="closeBillModal()">✕</button>
+    </div>
+    <div id="billRows"></div>
+    <div class="bill-total-box">
+      <span id="modalTotalLabel">ጠቅላላ ሒሳብ</span>
+      <span id="modalTotalVal">0 ብር</span>
+    </div>
+    <div class="modal-btns">
+      <button type="button" class="btn-clear" onclick="clearBill()" id="clearBtn">አጽዳ</button>
+      <button type="button" class="btn-done" onclick="closeBillModal()" id="doneBtn">ዝጋ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentCat = 'all';
+  let currentLang = 'am';
+  const cart = {};
+
+  function setLang(lang, btn) {
+    currentLang = lang;
+    document.documentElement.lang = (lang === 'om') ? 'om' : 'am';
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+
+    document.getElementById('searchInput').placeholder = (lang === 'am')
+      ? "ይፈልጉ (ፉል፣ በያይነቱ፣ ዶሮ፣ ክትፎ፣ ፒዛ፣ ቡና...)"
+      : "Barbaadi (Fuulii, Bayaayinatuu, Lukkuu, Kitfoo, Piizaa...)";
+
+    updateBillBar();
+    renderBillModal();
+  }
+
+  function filterCat(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    filterMenu();
+  }
+
+  function filterMenu() {
+    const query = document.getElementById('searchInput').value.trim().toLowerCase();
+    const cards = document.querySelectorAll('#menuList .card');
+    let visible = 0;
+
+    cards.forEach(card => {
+      const cats = (card.getAttribute('data-cat') || '').split(/\s+/);
+      const matchCat = (currentCat === 'all') || cats.includes(currentCat);
+      const matchText = !query || card.innerText.toLowerCase().includes(query);
+      const show = matchCat && matchText;
+      card.style.display = show ? 'flex' : 'none';
+      if (show) visible++;
+    });
+
+    document.getElementById('emptyState').style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  function changeQty(id, delta) {
+    const current = cart[id] || 0;
+    const next = Math.max(0, current + delta);
+    if (next === 0) {
+      delete cart[id];
+    } else {
+      cart[id] = next;
+    }
+
+    const qtyEl = document.getElementById('qty-' + id);
+    if (qtyEl) qtyEl.textContent = next;
+
+    const card = document.querySelector('.card[data-id="' + id + '"]');
+    if (card) card.classList.toggle('selected', next > 0);
+
+    updateBillBar();
+    renderBillModal();
+  }
+
+  function getCartTotals() {
+    let total = 0;
+    let count = 0;
+    const items = [];
+
+    Object.keys(cart).forEach(id => {
+      const qty = cart[id];
+      const card = document.querySelector('.card[data-id="' + id + '"]');
+      if (!card || qty <= 0) return;
+      const price = Number(card.getAttribute('data-price') || 0);
+      const titleEl = card.querySelector('h3');
+      const name = titleEl ? titleEl.getAttribute('data-' + currentLang) || titleEl.textContent : id;
+      const lineTotal = price * qty;
+      total += lineTotal;
+      count += qty;
+      items.push({ id, name, qty, price, lineTotal });
+    });
+
+    return { total, count, items };
+  }
+
+  function updateBillBar() {
+    const { total, count } = getCartTotals();
+    const unit = currentLang === 'am' ? 'ብር' : 'Birr';
+    document.getElementById('totalDisplay').textContent =
+      (currentLang === 'am' ? 'ጠቅላላ: ' : 'Waliigala: ') + total + ' ' + unit;
+    document.getElementById('countDisplay').textContent =
+      count + (currentLang === 'am' ? ' ነገሮች ተመርጠዋል' : ' filatamaniiru');
+    document.getElementById('viewBillBtn').textContent =
+      currentLang === 'am' ? 'ሒሳብ እይ' : 'Hisaaba Ilaali';
+  }
+
+  function renderBillModal() {
+    const { total, items } = getCartTotals();
+    const unit = currentLang === 'am' ? 'ብር' : 'Birr';
+    const rowsEl = document.getElementById('billRows');
+
+    document.getElementById('modalTitle').textContent =
+      currentLang === 'am' ? 'የሒሳብ ዝርዝር' : 'Tarree Hisaabaa';
+    document.getElementById('modalTotalLabel').textContent =
+      currentLang === 'am' ? 'ጠቅላላ ሒሳብ' : 'Hisaaba Waliigalaa';
+    document.getElementById('modalTotalVal').textContent = total + ' ' + unit;
+    document.getElementById('clearBtn').textContent =
+      currentLang === 'am' ? 'አጽዳ' : 'Haqi';
+    document.getElementById('doneBtn').textContent =
+      currentLang === 'am' ? 'ዝጋ' : 'Cufi';
+
+    if (items.length === 0) {
+      rowsEl.innerHTML = '<p style="text-align:center;color:#6b625b;padding:18px 0;">' +
+        (currentLang === 'am' ? 'ምንም የተመረጠ ነገር የለም።' : 'Wantoonni filataman hin jiran.') + '</p>';
+      return;
+    }
+
+    rowsEl.innerHTML = items.map(item =>
+      '<div class="bill-row">' +
+        '<div><strong>' + item.name + '</strong> <small>(' + item.qty + ' × ' + item.price + ')</small></div>' +
+        '<strong>' + item.lineTotal + ' ' + unit + '</strong>' +
+      '</div>'
+    ).join('');
+  }
+
+  function openBillModal() {
+    renderBillModal();
+    document.getElementById('billModal').classList.add('open');
+  }
+
+  function closeBillModal(e) {
+    if (!e || e.target.id === 'billModal' || e.target.classList.contains('close-btn') || e.target.classList.contains('btn-done')) {
+      document.getElementById('billModal').classList.remove('open');
+    }
+  }
+
+  function clearBill() {
+    Object.keys(cart).forEach(id => {
+      delete cart[id];
+      const qtyEl = document.getElementById('qty-' + id);
+      if (qtyEl) qtyEl.textContent = '0';
+      const card = document.querySelector('.card[data-id="' + id + '"]');
+      if (card) card.classList.remove('selected');
+    });
+    updateBillBar();
+    renderBillModal();
+  }
+
+  updateBillBar();
+</script>
+
+</body>
+</html>
